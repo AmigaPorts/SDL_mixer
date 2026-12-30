@@ -81,14 +81,20 @@ include(GNUInstallDirs)
 
 include(PkgConfigHelper)
 
-option(CMAKE_POSITION_INDEPENDENT_CODE "Build static libraries with -fPIC" ON)
-option(BUILD_SHARED_LIBS "Build the library as a shared library" ON)
+set(SDL2MIXER_SHARED_DEFAULT ON)
+if(CMAKE_SYSTEM_NAME MATCHES "^(WarpOS|AmigaOS3)" OR
+        (CMAKE_SYSTEM_NAME MATCHES "^Amiga(OS)?$" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^m68"))
+    set(SDL2MIXER_SHARED_DEFAULT OFF)
+endif()
+
+option(CMAKE_POSITION_INDEPENDENT_CODE "Build static libraries with -fPIC" ${SDL2MIXER_SHARED_DEFAULT})
+option(BUILD_SHARED_LIBS "Build the library as a shared library" ${SDL2MIXER_SHARED_DEFAULT})
 
 # Save BUILD_SHARED_LIBS variable as soon as possible
 set(SDL2MIXER_BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS})
 
 cmake_dependent_option(SDL2MIXER_INSTALL "Enable SDL2mixer install target" ${SDL2MIXER_ROOTPROJECT} "${sdl2mixer_install_enableable}" OFF)
-option(SDL2MIXER_DEPS_SHARED "Default value for loading dependencies dynamically" ON)
+option(SDL2MIXER_DEPS_SHARED "Default value for loading dependencies dynamically" ${SDL2MIXER_SHARED_DEFAULT})
 option(SDL2MIXER_VENDORED "Use vendored third-party libraries" ${vendored_default})
 
 option(SDL2MIXER_SAMPLES "Build the SDL2_mixer sample program(s)" ${SDL2MIXER_SAMPLES_DEFAULT})
